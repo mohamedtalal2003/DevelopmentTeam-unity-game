@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,12 +27,13 @@ public class CameraController : MonoBehaviour
     // Ideal for camera following because player movement is completed.
     void LateUpdate()
     {
+        if (Time.timeScale == 0f) return;
         if (player != null)
         {
             // Calculate rotation with mouse input
             float horizontalInput = Input.GetAxis("Mouse X") * rotationSpeed;
             float verticalInput = Input.GetAxis("Mouse Y") * verticalRotationSpeed;
-            
+
             // Horizontal rotation (around Y axis)
             Quaternion turnAngle = Quaternion.AngleAxis(horizontalInput, Vector3.up);
             offset = turnAngle * offset;
@@ -62,3 +63,35 @@ public class CameraController : MonoBehaviour
         }
     }
 }
+//using System.Collections;
+//using System.Collections.Generic;
+//using UnityEngine;
+
+//public class CameraController : MonoBehaviour
+//{
+//    public GameObject player; // Takip edilecek oyuncu
+
+//    private Vector3 offset;   // Kamera ile oyuncu arasındaki mesafe farkı
+
+//    void Start()
+//    {
+//        // Oyun başladığında aradaki mesafeyi kaydet
+//        if (player != null)
+//        {
+//            offset = transform.position - player.transform.position;
+//        }
+//    }
+
+//    void LateUpdate()
+//    {
+//        if (player != null)
+//        {
+//            // Mouse ile döndürme kodlarını İPTAL ETTİK.
+//            // Sadece oyuncunun pozisyonunu takip et:
+//            transform.position = player.transform.position + offset;
+
+//            // Kameranın yönü hep oyuncuya baksın (İstersen bunu da silebilirsin)
+//            transform.LookAt(player.transform.position);
+//        }
+//    }
+//}
